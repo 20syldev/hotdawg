@@ -131,12 +131,23 @@ The numbers on screen are smoothed over about 2 seconds, so a core that works by
 | `HOTDAWG_LANG=fr\|en`     | Interface language; by default French for a French locale, else English |
 | `HOTDAWG_ASCII=1`         | Draw the interface with ASCII glyphs only                               |
 | `NO_COLOR`, `FORCE_COLOR` | Disable or force colors                                                 |
+| `NO_UPDATE_NOTIFIER=1`    | Never look for a newer version (see below)                              |
 
 The colors follow the terminal: true color, 256 or 16 colors, or none. The background is asked to the terminal (OSC 11, then `COLORFGBG`), and a light background gets a darker palette.
 
+## Update notice
+
+When the interface closes, a line tells you if a newer version exists:
+
+```
+1.1.0 is available, you have 1.0.0: npm i -g hotdawg@latest
+```
+
+This is the only network call `hotdawg` makes. While the interface is open, it asks the npm registry (`https://registry.npmjs.org/hotdawg/latest`) for the latest version, at most every 12 hours, and keeps the answer in `$XDG_CACHE_HOME/hotdawg/update.json` (`~/.cache` by default). The request carries nothing about you or your machine, never delays the start or the exit, and is dropped when it is not over in time. Nothing is asked with `--once` or `--json`, under `npx` or in CI, nor when `NO_UPDATE_NOTIFIER` is set.
+
 ## What it reads
 
-Everything comes from the kernel, nothing leaves the machine, and nothing is written.
+Everything comes from the kernel. The only thing that leaves the machine is the update check described above, and the only thing written is its small cache.
 
 | Measure         | Source                                                                                                     |
 | --------------- | ---------------------------------------------------------------------------------------------------------- |
