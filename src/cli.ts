@@ -4,9 +4,12 @@ import { readFileSync } from "node:fs";
 import { parseArgs, UsageError } from "./core/args.ts";
 import { createSampler } from "./core/sample.ts";
 import { DEFAULT_THRESHOLDS, type Thresholds } from "./core/state.ts";
+import { startUpdateCheck } from "./core/update.ts";
 import { type Messages, messages } from "./i18n/messages.ts";
 import { detectLang } from "./lib/format.ts";
+import { updateNotice } from "./ui/notice.ts";
 import { measureSettled, renderOnce } from "./ui/once.ts";
+import { createTheme, darkFromEnv } from "./ui/theme.ts";
 import { runTui } from "./ui/tui.ts";
 
 // Width of the frame printed by --once when the output gives none
@@ -106,7 +109,28 @@ async function main(): Promise<number> {
         console.error(`hotdawg: ${msgs.cli.notTerminal}`);
         return 1;
     }
-    await runTui({ sampler, msgs, lang, anim: options.anim, interval: options.interval, limits });
+
+    // Runs while the interface is open, and is dropped on exit if still waiting
+    const current = version();
+    const update = startUpdateCheck(current, { env: process.env, now: Date.now() });
+    await runTui({
+        sampler,
+        msgs,
+        lang,
+        anim: options.anim,
+        interval: options.interval,
+        limits,
+    }).catch(async (error: unknown) => {
+        await update.finish();
+        throw error;
+    });
+
+    const latest = await update.finish();
+    if (latest) {
+        const theme = createTheme(process.stdout, { dark: darkFromEnv() });
+        const cols = process.stdout.columns || DEFAULT_COLS;
+        for (const line of updateNotice(theme, msgs, { latest, current, cols })) console.log(line);
+    }
     return 0;
 }
 
