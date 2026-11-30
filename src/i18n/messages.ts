@@ -97,6 +97,7 @@ export interface Messages {
         missingValue: (option: string) => string;
         invalidValue: (option: string, value: string) => string;
         notTerminal: string;
+        updateAvailable: (latest: string, current: string) => string;
     };
 }
 

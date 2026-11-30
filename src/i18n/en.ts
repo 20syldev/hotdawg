@@ -133,10 +133,11 @@ Options:
   -h, --help          print this help
   -v, --version       print the version
 
-Environment: HOTDAWG_LANG, HOTDAWG_ASCII=1, NO_COLOR.`,
+Environment: HOTDAWG_LANG, HOTDAWG_ASCII=1, NO_COLOR, NO_UPDATE_NOTIFIER.`,
         unknownOption: (option) => `unknown option: ${option}`,
         missingValue: (option) => `${option} needs a value`,
         invalidValue: (option, value) => `invalid value for ${option}: ${value}`,
         notTerminal: "a terminal is needed; use --once or --json in a pipe.",
+        updateAvailable: (latest, current) => `${latest} is available, you have ${current}:`,
     },
 };

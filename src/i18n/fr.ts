@@ -136,10 +136,12 @@ Options :
   -h, --help          affiche cette aide
   -v, --version       affiche la version
 
-Variables : HOTDAWG_LANG, HOTDAWG_ASCII=1, NO_COLOR.`,
+Variables : HOTDAWG_LANG, HOTDAWG_ASCII=1, NO_COLOR, NO_UPDATE_NOTIFIER.`,
         unknownOption: (option) => `option inconnue : ${option}`,
         missingValue: (option) => `${option} attend une valeur`,
         invalidValue: (option, value) => `valeur invalide pour ${option} : ${value}`,
         notTerminal: "un terminal est nécessaire ; utilisez --once ou --json dans un tube.",
+        updateAvailable: (latest, current) =>
+            `La ${latest} est disponible, vous avez la ${current} :`,
     },
 };
