@@ -4,7 +4,8 @@ import type { Lang } from "../lib/format.ts";
  * Parsed command line.
  *
  * The interval is in milliseconds and never under MIN_INTERVAL. The hot and critical
- * temperatures and the language are absent unless given, and the language is "fr" or "en".
+ * temperatures, the language and the theme are absent unless given; the language is "fr" or "en"
+ * and the theme is "dark" or "light".
  */
 export interface Options {
     help: boolean;
@@ -16,6 +17,7 @@ export interface Options {
     hotTemp?: number;
     critTemp?: number;
     lang?: Lang;
+    theme?: "dark" | "light";
 }
 
 export const DEFAULT_INTERVAL = 1000;
@@ -121,6 +123,14 @@ export function parseArgs(argv: string[]): Options {
                 if (lang !== "fr" && lang !== "en")
                     throw new UsageError("invalidValue", name, lang);
                 options.lang = lang;
+                break;
+            }
+            case "--theme": {
+                const theme = value();
+                if (theme === undefined) throw new UsageError("missingValue", name);
+                if (theme !== "dark" && theme !== "light")
+                    throw new UsageError("invalidValue", name, theme);
+                options.theme = theme;
                 break;
             }
             default:

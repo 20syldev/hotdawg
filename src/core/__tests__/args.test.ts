@@ -11,6 +11,7 @@ describe("parseArgs", () => {
         assert.equal(options.anim, true);
         assert.equal(options.interval, DEFAULT_INTERVAL);
         assert.equal(options.lang, undefined);
+        assert.equal(options.theme, undefined);
     });
 
     it("reads values given with a space or an equals sign", () => {
@@ -26,6 +27,11 @@ describe("parseArgs", () => {
         assert.equal(options.hotTemp, 70);
         assert.equal(options.anim, false);
         assert.equal(options.lang, "en");
+    });
+
+    it("reads the theme, with a space or an equals sign", () => {
+        assert.equal(parseArgs(["--theme", "light"]).theme, "light");
+        assert.equal(parseArgs(["--theme=dark"]).theme, "dark");
     });
 
     it("never goes under the minimum interval", () => {
@@ -50,5 +56,7 @@ describe("parseArgs", () => {
         assert.equal(fail(["--nope"]).code, "unknownOption");
         assert.equal(fail(["--interval"]).code, "missingValue");
         assert.equal(fail(["--lang", "de"]).code, "invalidValue");
+        assert.equal(fail(["--theme"]).code, "missingValue");
+        assert.equal(fail(["--theme", "blue"]).code, "invalidValue");
     });
 });
