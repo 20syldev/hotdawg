@@ -7,9 +7,8 @@ import { DEFAULT_THRESHOLDS, type Thresholds } from "./core/state.ts";
 import { startUpdateCheck } from "./core/update.ts";
 import { type Messages, messages } from "./i18n/messages.ts";
 import { detectLang } from "./lib/format.ts";
-import { updateNotice } from "./ui/notice.ts";
+import { exitLines } from "./ui/notice.ts";
 import { measureSettled, renderOnce } from "./ui/once.ts";
-import { createTheme, darkFromEnv } from "./ui/theme.ts";
 import { runTui } from "./ui/tui.ts";
 
 // Width of the frame printed by --once when the output gives none
@@ -113,7 +112,7 @@ async function main(): Promise<number> {
     // Runs while the interface is open, and is dropped on exit if still waiting
     const current = version();
     const update = startUpdateCheck(current, { env: process.env, now: Date.now() });
-    await runTui({
+    const ended = await runTui({
         sampler,
         msgs,
         lang,
@@ -126,11 +125,9 @@ async function main(): Promise<number> {
     });
 
     const latest = await update.finish();
-    if (latest) {
-        const theme = createTheme(process.stdout, { dark: darkFromEnv() });
-        const cols = process.stdout.columns || DEFAULT_COLS;
-        for (const line of updateNotice(theme, msgs, { latest, current, cols })) console.log(line);
-    }
+    const cols = process.stdout.columns || DEFAULT_COLS;
+    const ending = { mood: ended.mood, update: latest ? { latest, current, cols } : undefined };
+    for (const line of exitLines(ended.theme, msgs, ending)) console.log(line);
     return 0;
 }
 
