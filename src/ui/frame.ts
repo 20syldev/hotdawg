@@ -4,7 +4,7 @@ import { cut, width } from "../lib/text.ts";
 
 import { Canvas, type Colors, type Rect } from "./canvas.ts";
 import type { Ctx } from "./context.ts";
-import { drawLogo, LOGO_WIDTH } from "./logo.ts";
+import { drawLogo, drawWordmark, LOGO_WIDTH } from "./logo.ts";
 import { drawMascot, MASCOT_WIDTH } from "./mascot.ts";
 import { mix, type Rgb } from "./theme.ts";
 import { drawCpu } from "./views/cpu.ts";
@@ -322,7 +322,7 @@ export function renderFrame(
         bodyTop = FULL_HEADER;
         mascot = true;
     } else {
-        canvas.put(2, 0, "hotdawg", { fg: colors.accent, bold: true });
+        drawWordmark(canvas, colors, 2, 0);
         const x = canvas.put(10, 0, ` ${theme.glyphs.dot} ${text.label} `, chip);
         canvas.clip(x + 1, 0, cols - x - 3, phrase, { fg: colors.muted });
         tabRow = 1;

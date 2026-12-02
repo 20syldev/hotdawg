@@ -1,5 +1,5 @@
 import type { Canvas, Colors } from "./canvas.ts";
-import { mix, type Theme } from "./theme.ts";
+import { mix, type Rgb, type Theme } from "./theme.ts";
 
 const WORD = "hotdawg";
 
@@ -57,6 +57,35 @@ export function drawLogo(canvas: Canvas, theme: Theme, colors: Colors, x: number
 }
 
 /**
+ * Gives the color of each letter of the name, a gradient from the left of the logo to its right.
+ *
+ * @param colors - Colors of the theme, of which the four logo corners are read
+ * @returns One color per letter, each the middle of its column of the logo
+ */
+function wordColors(colors: Colors): Rgb[] {
+    return [...WORD].map((_, index) => {
+        const across = index / (WORD.length - 1);
+        const top = mix(colors.logoTopLeft, colors.logoTopRight, across);
+        const bottom = mix(colors.logoBottomLeft, colors.logoBottomRight, across);
+        return mix(top, bottom, 0.5);
+    });
+}
+
+/**
+ * Draws the name on one row, in the logo gradient, for the compact header.
+ *
+ * @param canvas - Canvas to draw on
+ * @param colors - Colors of the theme, for the gradient of the logo
+ * @param x - Column of the first letter
+ * @param y - Row of the name
+ */
+export function drawWordmark(canvas: Canvas, colors: Colors, x: number, y: number): void {
+    wordColors(colors).forEach((fg, index) =>
+        canvas.put(x + index, y, WORD[index]!, { fg, bold: true }),
+    );
+}
+
+/**
  * Writes the name across the logo colors, for the line printed when the interface closes.
  *
  * @param theme - Theme of the output; below 256 colors the word takes the accent
@@ -66,12 +95,7 @@ export function drawLogo(canvas: Canvas, theme: Theme, colors: Colors, x: number
 export function wordmark(theme: Theme, colors: Colors): string {
     if (!theme.enabled) return WORD;
     if (theme.depth < 8) return theme.paint(WORD, { fg: "accent", bold: true });
-    return [...WORD]
-        .map((char, index) => {
-            const across = index / (WORD.length - 1);
-            const top = mix(colors.logoTopLeft, colors.logoTopRight, across);
-            const bottom = mix(colors.logoBottomLeft, colors.logoBottomRight, across);
-            return theme.paint(char, { rgb: mix(top, bottom, 0.5), bold: true });
-        })
+    return wordColors(colors)
+        .map((rgb, index) => theme.paint(WORD[index]!, { rgb, bold: true }))
         .join("");
 }
