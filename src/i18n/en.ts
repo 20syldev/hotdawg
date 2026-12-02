@@ -139,5 +139,10 @@ Environment: HOTDAWG_LANG, HOTDAWG_ASCII=1, NO_COLOR, NO_UPDATE_NOTIFIER.`,
         invalidValue: (option, value) => `invalid value for ${option}: ${value}`,
         notTerminal: "a terminal is needed; use --once or --json in a pipe.",
         updateAvailable: (latest, current) => `${latest} is available, you have ${current}:`,
+        exit: {
+            calm: "all good, see you next time.",
+            hot: "it was getting warm, but this is fine.",
+            crit: "the room was on fire, the dog stayed calm.",
+        },
     },
 };

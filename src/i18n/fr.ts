@@ -143,5 +143,10 @@ Variables : HOTDAWG_LANG, HOTDAWG_ASCII=1, NO_COLOR, NO_UPDATE_NOTIFIER.`,
         notTerminal: "un terminal est nécessaire ; utilisez --once ou --json dans un tube.",
         updateAvailable: (latest, current) =>
             `La ${latest} est disponible, vous avez la ${current} :`,
+        exit: {
+            calm: "tout va bien, à la prochaine.",
+            hot: "ça chauffait un peu, mais c'est fine.",
+            crit: "la pièce brûlait, le chien est resté calme.",
+        },
     },
 };

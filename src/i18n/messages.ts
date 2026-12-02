@@ -98,6 +98,7 @@ export interface Messages {
         invalidValue: (option: string, value: string) => string;
         notTerminal: string;
         updateAvailable: (latest: string, current: string) => string;
+        exit: { calm: string; hot: string; crit: string };
     };
 }
 
