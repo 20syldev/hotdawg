@@ -37,15 +37,22 @@ export async function measureSettled(sampler: Sampler, ports = true): Promise<Sn
 /**
  * Draws one frame of the overview, as lines of text.
  *
- * @param options - Sampler, texts, language, thresholds and the index of the tab to draw
+ * @param options - Sampler, texts, language, thresholds, the index of the tab to draw and the palette
  * @param size - Columns and rows to draw for, in cells
  * @returns The lines, colored when the output is a terminal or FORCE_COLOR is set
  */
 export async function renderOnce(
-    options: { sampler: Sampler; msgs: Messages; lang: Lang; limits: Thresholds; tab: number },
+    options: {
+        sampler: Sampler;
+        msgs: Messages;
+        lang: Lang;
+        limits: Thresholds;
+        tab: number;
+        dark?: boolean;
+    },
     size: { cols: number; rows: number },
 ): Promise<string[]> {
-    const theme = createTheme(process.stdout, { dark: darkFromEnv() });
+    const theme = createTheme(process.stdout, { dark: options.dark ?? darkFromEnv() });
     const colors = colorsOf(theme);
 
     const readings = await measureSettled(options.sampler);

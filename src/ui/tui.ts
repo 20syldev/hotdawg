@@ -40,7 +40,8 @@ const WHEEL_ROWS = 3;
  *
  * The sampler is where the measures come from and msgs holds the texts in the language lang. The
  * anim flag turns on the pulse and the mascot animation. The interval is the time between two
- * measures in milliseconds, and limits holds the thresholds that decide the mood.
+ * measures in milliseconds, and limits holds the thresholds that decide the mood. The dark flag
+ * forces a dark or a light palette; when it is absent the background of the terminal is asked for.
  */
 export interface TuiOptions {
     sampler: Sampler;
@@ -49,6 +50,7 @@ export interface TuiOptions {
     anim: boolean;
     interval: number;
     limits: Thresholds;
+    dark?: boolean;
 }
 
 /**
@@ -115,13 +117,13 @@ export function sleep(ms: number): Promise<void> {
  * measure) and, when animations are on, every 250 ms so the pulse scrolls and the dog moves.
  * The terminal is restored on every way out, signals and crashes included.
  *
- * @param options - Sampler, texts, animation flag, measure interval in ms and thresholds
+ * @param options - Sampler, texts, animation flag, measure interval in ms, thresholds and palette
  * @returns The last mood and the theme, once the terminal has been restored after the user quit
  */
 export async function runTui(options: TuiOptions): Promise<TuiResult> {
     const stdin = process.stdin;
     const stdout = process.stdout;
-    const dark = (await probeDark(stdin, stdout)) ?? darkFromEnv();
+    const dark = options.dark ?? (await probeDark(stdin, stdout)) ?? darkFromEnv();
     const theme = createTheme(stdout, { dark });
     const colors = colorsOf(theme);
     const screen = createScreen(stdout, { mouse: true });
