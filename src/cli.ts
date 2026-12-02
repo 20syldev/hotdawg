@@ -9,6 +9,7 @@ import { type Messages, messages } from "./i18n/messages.ts";
 import { detectLang } from "./lib/format.ts";
 import { exitLines } from "./ui/notice.ts";
 import { measureSettled, renderOnce } from "./ui/once.ts";
+import { parseTheme } from "./ui/theme.ts";
 import { runTui } from "./ui/tui.ts";
 
 // Width of the frame printed by --once when the output gives none
@@ -86,6 +87,7 @@ async function main(): Promise<number> {
         ...(options.hotTemp !== undefined && { hotTemp: options.hotTemp }),
         ...(options.critTemp !== undefined && { critTemp: options.critTemp }),
     };
+    const dark = parseTheme(options.theme ?? process.env.HOTDAWG_THEME);
     const sampler = createSampler();
 
     if (options.json) {
@@ -101,7 +103,9 @@ async function main(): Promise<number> {
             rows: process.stdout.rows || cells(process.env.LINES, DEFAULT_ROWS),
         };
         const tab = Math.min(5, Math.max(0, cells(process.env.HOTDAWG_TAB, 1) - 1));
-        console.log((await renderOnce({ sampler, msgs, lang, limits, tab }, size)).join("\n"));
+        console.log(
+            (await renderOnce({ sampler, msgs, lang, limits, tab, dark }, size)).join("\n"),
+        );
         return 0;
     }
     if (!process.stdin.isTTY || !process.stdout.isTTY) {
@@ -119,6 +123,7 @@ async function main(): Promise<number> {
         anim: options.anim,
         interval: options.interval,
         limits,
+        dark,
     }).catch(async (error: unknown) => {
         await update.finish();
         throw error;
