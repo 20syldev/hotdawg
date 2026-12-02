@@ -123,17 +123,18 @@ A tongue-in-cheek system monitor: cores, load, memory, disk, network,
 and a dog who keeps calm while the room catches fire.
 
 Options:
-  --once              print one frame and exit
-  --json              print the measures as JSON and exit
-  --interval <ms>     time between measures (default 1000, at least 250)
-  --no-anim           turn the animations off (pulse, flames)
-  --hot-temp <°C>     temperature that turns to "this is fine." (default 75)
-  --crit-temp <°C>    temperature that turns to "this is NOT fine" (default 90)
-  --lang <fr|en>      language of the interface
-  -h, --help          print this help
-  -v, --version       print the version
+  --once                print one frame and exit
+  --json                print the measures as JSON and exit
+  --interval <ms>       time between measures (default 1000, at least 250)
+  --no-anim             turn the animations off (pulse, flames)
+  --hot-temp <°C>       temperature that turns to "this is fine." (default 75)
+  --crit-temp <°C>      temperature that turns to "this is NOT fine" (default 90)
+  --lang <fr|en>        language of the interface
+  --theme <dark|light>  palette to use, without asking the terminal for its background
+  -h, --help            print this help
+  -v, --version         print the version
 
-Environment: HOTDAWG_LANG, HOTDAWG_ASCII=1, NO_COLOR, NO_UPDATE_NOTIFIER.`,
+Environment: HOTDAWG_LANG, HOTDAWG_THEME, HOTDAWG_ASCII=1, NO_COLOR, NO_UPDATE_NOTIFIER.`,
         unknownOption: (option) => `unknown option: ${option}`,
         missingValue: (option) => `${option} needs a value`,
         invalidValue: (option, value) => `invalid value for ${option}: ${value}`,

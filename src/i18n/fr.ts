@@ -126,17 +126,18 @@ Un moniteur système au second degré : cœurs, charge, mémoire, disque, résea
 et un chien qui garde son calme pendant que la pièce brûle.
 
 Options :
-  --once              affiche une image puis quitte
-  --json              affiche les mesures en JSON puis quitte
-  --interval <ms>     période des mesures (défaut 1000, minimum 250)
-  --no-anim           coupe les animations (pouls, flammes)
-  --hot-temp <°C>     température du passage à « c'est fine. » (défaut 75)
-  --crit-temp <°C>    température du passage à « ce n'est PAS fine » (défaut 90)
-  --lang <fr|en>      langue de l'interface
-  -h, --help          affiche cette aide
-  -v, --version       affiche la version
+  --once                affiche une image puis quitte
+  --json                affiche les mesures en JSON puis quitte
+  --interval <ms>       période des mesures (défaut 1000, minimum 250)
+  --no-anim             coupe les animations (pouls, flammes)
+  --hot-temp <°C>       température du passage à « c'est fine. » (défaut 75)
+  --crit-temp <°C>      température du passage à « ce n'est PAS fine » (défaut 90)
+  --lang <fr|en>        langue de l'interface
+  --theme <dark|light>  palette à utiliser, sans demander son fond au terminal
+  -h, --help            affiche cette aide
+  -v, --version         affiche la version
 
-Variables : HOTDAWG_LANG, HOTDAWG_ASCII=1, NO_COLOR, NO_UPDATE_NOTIFIER.`,
+Variables : HOTDAWG_LANG, HOTDAWG_THEME, HOTDAWG_ASCII=1, NO_COLOR, NO_UPDATE_NOTIFIER.`,
         unknownOption: (option) => `option inconnue : ${option}`,
         missingValue: (option) => `${option} attend une valeur`,
         invalidValue: (option, value) => `valeur invalide pour ${option} : ${value}`,
