@@ -4,7 +4,7 @@ import { History } from "../core/history.ts";
 import { nextSort, type SortKey, sortProcs } from "../core/procs.ts";
 import type { Listener, Proc, Sampler, Snapshot } from "../core/sample.ts";
 import { createSmoother } from "../core/smooth.ts";
-import { judge, type Thresholds, type Verdict } from "../core/state.ts";
+import { judge, type Mood, type Thresholds, type Verdict } from "../core/state.ts";
 import type { Messages } from "../i18n/messages.ts";
 import type { Lang } from "../lib/format.ts";
 
@@ -14,7 +14,7 @@ import { type Frame, renderFrame } from "./frame.ts";
 import { createInput } from "./input.ts";
 import type { MouseEvent } from "./mouse.ts";
 import { createScreen } from "./screen.ts";
-import { createTheme, darkFromEnv, probeDark } from "./theme.ts";
+import { createTheme, darkFromEnv, probeDark, type Theme } from "./theme.ts";
 import { beatPeriod, createPulse } from "./widgets.ts";
 
 // Time between two animation frames: four a second, enough for a pulse and a blink
@@ -49,6 +49,17 @@ export interface TuiOptions {
     anim: boolean;
     interval: number;
     limits: Thresholds;
+}
+
+/**
+ * What the interface leaves behind when the user quits.
+ *
+ * The mood is the last one the machine was in, and the theme is the one the interface used, so
+ * what is printed afterwards looks like it.
+ */
+export interface TuiResult {
+    mood: Mood;
+    theme: Theme;
 }
 
 /**
@@ -105,9 +116,9 @@ export function sleep(ms: number): Promise<void> {
  * The terminal is restored on every way out, signals and crashes included.
  *
  * @param options - Sampler, texts, animation flag, measure interval in ms and thresholds
- * @returns A promise that resolves once the terminal has been restored after the user quit
+ * @returns The last mood and the theme, once the terminal has been restored after the user quit
  */
-export async function runTui(options: TuiOptions): Promise<void> {
+export async function runTui(options: TuiOptions): Promise<TuiResult> {
     const stdin = process.stdin;
     const stdout = process.stdout;
     const dark = (await probeDark(stdin, stdout)) ?? darkFromEnv();
@@ -280,7 +291,7 @@ export async function runTui(options: TuiOptions): Promise<void> {
         }
     };
 
-    return new Promise<void>((resolve) => {
+    return new Promise<TuiResult>((resolve) => {
         let closed = false;
         let timers: NodeJS.Timeout[] = [];
 
@@ -304,7 +315,7 @@ export async function runTui(options: TuiOptions): Promise<void> {
 
         const quit = () => {
             restore();
-            resolve();
+            resolve({ mood: verdict.mood, theme });
         };
         const onSignal = () => quit();
         const onCrash = (error: unknown) => {
