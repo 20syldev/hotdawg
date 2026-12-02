@@ -55,3 +55,23 @@ export function drawLogo(canvas: Canvas, theme: Theme, colors: Colors, x: number
         }
     }
 }
+
+/**
+ * Writes the name across the logo colors, for the line printed when the interface closes.
+ *
+ * @param theme - Theme of the output; below 256 colors the word takes the accent
+ * @param colors - Colors of the theme, for the gradient of the logo
+ * @returns The painted word, plain when the output is not a terminal
+ */
+export function wordmark(theme: Theme, colors: Colors): string {
+    if (!theme.enabled) return WORD;
+    if (theme.depth < 8) return theme.paint(WORD, { fg: "accent", bold: true });
+    return [...WORD]
+        .map((char, index) => {
+            const across = index / (WORD.length - 1);
+            const top = mix(colors.logoTopLeft, colors.logoTopRight, across);
+            const bottom = mix(colors.logoBottomLeft, colors.logoBottomRight, across);
+            return theme.paint(char, { rgb: mix(top, bottom, 0.5), bold: true });
+        })
+        .join("");
+}
