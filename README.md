@@ -34,6 +34,12 @@ The dog and the header follow the state of the machine, and the wording follows 
 
 The mood does not flicker on the edge of a threshold: to go back down, readings have to fall a few degrees (or 5 %) under it. Change the temperature thresholds with `--hot-temp` and `--crit-temp`.
 
+When you quit, one line is left under the interface to say how the machine ended, in the color of its last mood and in the language of the interface:
+
+```
+hotdawg  all good, see you next time.
+```
+
 ## Usage
 
 Run it without installing it, with the tool you already have:
@@ -137,10 +143,11 @@ The colors follow the terminal: true color, 256 or 16 colors, or none. The backg
 
 ## Update notice
 
-When the interface closes, a line tells you if a newer version exists:
+When the interface closes, a second line tells you if a newer version exists:
 
 ```
-1.1.0 is available, you have 1.0.0: npm i -g hotdawg@latest
+hotdawg  all good, see you next time.
+         1.2.0 is available, you have 1.1.0: npm i -g hotdawg@latest
 ```
 
 This is the only network call `hotdawg` makes. While the interface is open, it asks the npm registry (`https://registry.npmjs.org/hotdawg/latest`) for the latest version, at most every 12 hours, and keeps the answer in `$XDG_CACHE_HOME/hotdawg/update.json` (`~/.cache` by default). The request carries nothing about you or your machine, never delays the start or the exit, and is dropped when it is not over in time. Nothing is asked with `--once` or `--json`, under `npx` or in CI, nor when `NO_UPDATE_NOTIFIER` is set.
