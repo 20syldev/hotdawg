@@ -57,6 +57,7 @@ npx hotdawg --json                # print the measures as JSON and exit
 npx hotdawg --interval 2000       # measure every 2 seconds
 npx hotdawg --no-anim             # no pulse, no flames: lighter, nicer over SSH
 npx hotdawg --hot-temp 65 --crit-temp 80
+npx hotdawg --theme light         # a light palette, without asking the terminal
 ```
 
 ### From a clone
@@ -118,28 +119,30 @@ The numbers on screen are smoothed over about 2 seconds, so a core that works by
 
 ### Options
 
-| Option             | Description                                                                                                                  |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `--once`           | Print one frame and exit (size from the terminal, else `COLUMNS` and `LINES`, else 100x34; `HOTDAWG_TAB=1..6` picks the tab) |
-| `--json`           | Print the measures as JSON and exit                                                                                          |
-| `--interval <ms>`  | Time between measures (default 1000, at least 250)                                                                           |
-| `--no-anim`        | Turn the animations off                                                                                                      |
-| `--hot-temp <°C>`  | Temperature of the hot mood (default 75)                                                                                     |
-| `--crit-temp <°C>` | Temperature of the critical mood (default 90)                                                                                |
-| `--lang <fr\|en>`  | Interface language                                                                                                           |
-| `-h`, `--help`     | Print the help                                                                                                               |
-| `-v`, `--version`  | Print the version                                                                                                            |
+| Option                  | Description                                                                                                                  |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `--once`                | Print one frame and exit (size from the terminal, else `COLUMNS` and `LINES`, else 100x34; `HOTDAWG_TAB=1..6` picks the tab) |
+| `--json`                | Print the measures as JSON and exit                                                                                          |
+| `--interval <ms>`       | Time between measures (default 1000, at least 250)                                                                           |
+| `--no-anim`             | Turn the animations off                                                                                                      |
+| `--hot-temp <°C>`       | Temperature of the hot mood (default 75)                                                                                     |
+| `--crit-temp <°C>`      | Temperature of the critical mood (default 90)                                                                                |
+| `--lang <fr\|en>`       | Interface language                                                                                                           |
+| `--theme <dark\|light>` | Palette to use, instead of asking the terminal for its background                                                            |
+| `-h`, `--help`          | Print the help                                                                                                               |
+| `-v`, `--version`       | Print the version                                                                                                            |
 
 ### Environment
 
-| Variable                  | Effect                                                                  |
-| ------------------------- | ----------------------------------------------------------------------- |
-| `HOTDAWG_LANG=fr\|en`     | Interface language; by default French for a French locale, else English |
-| `HOTDAWG_ASCII=1`         | Draw the interface with ASCII glyphs only                               |
-| `NO_COLOR`, `FORCE_COLOR` | Disable or force colors                                                 |
-| `NO_UPDATE_NOTIFIER=1`    | Never look for a newer version (see below)                              |
+| Variable                    | Effect                                                                  |
+| --------------------------- | ----------------------------------------------------------------------- |
+| `HOTDAWG_LANG=fr\|en`       | Interface language; by default French for a French locale, else English |
+| `HOTDAWG_THEME=dark\|light` | Same as `--theme`; the option wins                                      |
+| `HOTDAWG_ASCII=1`           | Draw the interface with ASCII glyphs only                               |
+| `NO_COLOR`, `FORCE_COLOR`   | Disable or force colors                                                 |
+| `NO_UPDATE_NOTIFIER=1`      | Never look for a newer version (see below)                              |
 
-The colors follow the terminal: true color, 256 or 16 colors, or none. The background is asked to the terminal (OSC 11, then `COLORFGBG`), and a light background gets a darker palette.
+The colors follow the terminal: true color, 256 or 16 colors, or none. The background is asked to the terminal (OSC 11, then `COLORFGBG`), and a light background gets a darker palette. `--theme dark` or `--theme light` skips that question and picks the palette.
 
 ## Update notice
 
