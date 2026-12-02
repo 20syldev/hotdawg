@@ -180,20 +180,3 @@ Measured on a laptop (i7-8565U) while it was busy with other work, so take them 
 | `npm run check`       | `tsc --noEmit` + ESLint + Prettier (check) + the README images are up to date |
 | `npm run screenshots` | Regenerate the images of `assets/` from the real interface                    |
 | `npm run format`      | Prettier + ESLint (write)                                                     |
-
-## Conventions
-
-- **Language**: code, comments, commits, documentation and releases are in English. The interface is English by default, with French as a second language (`--lang fr`).
-- **Branch**: work happens on `master`.
-- **Commits**: a single subject line, `SEVERITY: scope: Description`, no body. Severities `MAJOR`, `MEDIUM`, `MINOR`, `BUILD`, `DOC`; scopes `core`, `ui`, `i18n`, `lib`, `scripts` (the folder name); `BUILD` and `DOC` have no scope. One scope per commit, signed.
-- **Style**: Prettier with 4 spaces, double quotes, semicolons, trailing commas and a print width of 100; ESLint v9 flat config. Imports are sorted, and `eslint-disable`, `@ts-ignore` and `@ts-nocheck` are refused.
-- **Files**: camelCase names in `src/` (enforced by ESLint), a single lowercase word when possible (`frame.ts`, `procs.ts`). Tests sit next to the code, in `__tests__/`.
-- **Comments**: in English and plain ASCII. Every function at the top level of a file, exported or not, has a multi-line JSDoc with a `@param` for each parameter and a `@returns` unless it returns nothing; a one-line JSDoc is refused. A `//` comment is a single line, kept for a nested helper, the header of a constant, or a note on why something is done in a function body; it is always preceded by a blank line and never stacked. Nothing sits before the imports or inside an interface or a type: what a field means goes in the JSDoc above it. A comment never says what the code already says.
-- **Dependencies**: none at runtime, only the modules of Node. TypeScript, ESLint and Prettier are development tools.
-- **Pictures**: the images of `assets/` are drawn from the real interface by `npm run screenshots`, and `npm run check` fails when they are out of date.
-- **Releases**: tag without a `v` prefix (`1.0.0`), empty release title, notes in English that start with a short intro and go on with bullets written from the user's side, each ending with a period.
-- **Instructions for contributors live in this README** (this section), not in a per-tool instruction file.
-
-## License
-
-BSD 3-Clause, see [`LICENSE`](LICENSE).
